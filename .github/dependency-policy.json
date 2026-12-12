@@ -33,8 +33,8 @@
     },
     {
       "package": "fast-uri",
-      "minimumVersion": "3.1.8",
-      "reason": "GHSA-hrr3-gc8f-f4qj is fixed in the 3.x line at 3.1.8."
+      "minimumVersion": "3.1.9",
+      "reason": "GHSA-w74x-v6f9-j3xg and GHSA-wjr9-j795-jxcr require 3.1.9."
     },
     {
       "package": "sharp",
@@ -43,18 +43,18 @@
     },
     {
       "package": "@hono/node-server",
-      "minimumVersion": "2.0.5",
-      "reason": "GHSA-frvp-7c67-39w9 is fixed in Hono Node Server 2.0.5."
+      "minimumVersion": "2.1.6",
+      "reason": "GHSA-rmxm-3fg6-px4f and GHSA-jpvv-r467-5p4w require 2.1.6."
     },
     {
       "package": "dompurify",
-      "minimumVersion": "3.4.16",
-      "reason": "GHSA-c2j3-45gr-mqc4 is fixed in DOMPurify 3.4.12 and GHSA-p98j-92pf-mc4p is fixed in 3.4.16."
+      "minimumVersion": "3.5.0",
+      "reason": "GHSA-hrxw-jjj6-2g2j requires 3.5.0."
     },
     {
       "package": "hono",
-      "minimumVersion": "4.13.7",
-      "reason": "GHSA-hxh3-vqpv-xpqv is fixed in Hono 4.13.7."
+      "minimumVersion": "4.13.16",
+      "reason": "GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-46wx-v44x-9hh2, and GHSA-4h7h-rv7c-7m2v require 4.13.16."
     },
     {
       "package": "shell-quote",
@@ -80,6 +80,11 @@
       "package": "source-map-js",
       "minimumVersion": "1.2.2",
       "reason": "GHSA-68fv-2mgg-jv7q is fixed in source-map-js 1.2.2."
+    },
+    {
+      "package": "mysql2",
+      "minimumVersion": "3.23.1",
+      "reason": "GHSA-3f6p-5ww8-9rcr and GHSA-rgwj-5xj2-c3m3 require patched mysql2 3.23.1."
     }
   ],
   "resolvedSecurityFloors": [
@@ -105,6 +110,118 @@
         "4": "4.3.1"
       },
       "reason": "GHSA-5p4m-2wfm-xmqj requires patched floors for both resolved major lines."
+    },
+    {
+      "package": "next",
+      "minimumVersionsByMajor": {
+        "16": "16.4.5"
+      },
+      "reason": "Next.js advisories GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr, GHSA-p3m5-59mp-jv5r, GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, and GHSA-rhh4-g77r-r9qj require 16.4.5 or newer."
+    },
+    {
+      "package": "better-auth",
+      "minimumVersionsByMajor": {
+        "1": "1.7.7"
+      },
+      "reason": "GHSA-965c-763c-88jm and GHSA-r4xp-prcw-77qf require 1.7.7."
+    },
+    {
+      "package": "zod",
+      "minimumVersionsByMajor": {
+        "4": "4.6.6"
+      },
+      "reason": "GHSA-mrhx-c7xc-m3w5 requires 4.6.6."
+    },
+    {
+      "package": "nodemailer",
+      "minimumVersionsByMajor": {
+        "10": "10.1.4"
+      },
+      "reason": "GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w, GHSA-85x2-q946-cp5h, GHSA-4ffr-jq9g-5ffx, and GHSA-g73g-hqqh-jr95 require 10.1.4."
+    },
+    {
+      "package": "body-parser",
+      "minimumVersionsByMajor": {
+        "2": "2.4.0"
+      },
+      "reason": "GHSA-27r3-jxmh-p828 requires 2.4.0."
+    },
+    {
+      "package": "cross-spawn",
+      "minimumVersionsByMajor": {
+        "7": "7.1.1"
+      },
+      "reason": "GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, and GHSA-w3gc-668g-rf8f require 7.1.1."
+    },
+    {
+      "package": "css-what",
+      "minimumVersionsByMajor": {
+        "8": "8.1.0"
+      },
+      "reason": "GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, and GHSA-9j36-46c5-8qff require 8.1.0."
+    },
+    {
+      "package": "effect",
+      "minimumVersionsByMajor": {
+        "3": "3.22.1"
+      },
+      "reason": "GHSA-7589-6fvf-x4pw requires 3.22.1."
+    },
+    {
+      "package": "glob",
+      "minimumVersionsByMajor": {
+        "14": "14.0.6"
+      },
+      "reason": "GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, and GHSA-c6wh-w8c3-cv3g require the 14.0.6 line."
+    },
+    {
+      "package": "minimatch",
+      "minimumVersionsByMajor": {
+        "11": "11.0.8"
+      },
+      "reason": "GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 require 11.0.8."
+    },
+    {
+      "package": "multer",
+      "minimumVersionsByMajor": {
+        "2": "2.5.0"
+      },
+      "reason": "GHSA-q7qp-rjg7-q26m requires 2.5.0."
+    },
+    {
+      "package": "qs",
+      "minimumVersionsByMajor": {
+        "6": "6.16.1"
+      },
+      "reason": "GHSA-6pq8-jhm2-2vcw requires 6.16.1."
+    },
+    {
+      "package": "terser",
+      "minimumVersionsByMajor": {
+        "5": "5.51.3"
+      },
+      "reason": "GHSA-6jpm-p5cq-9q44 requires 5.51.3."
+    },
+    {
+      "package": "undici",
+      "minimumVersionsByMajor": {
+        "7": "7.30.1"
+      },
+      "reason": "GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm, GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472, GHSA-9fm3-97px-rjf6, and GHSA-55wc-3pg8-jfw6 require 7.30.1."
+    },
+    {
+      "package": "vite",
+      "minimumVersionsByMajor": {
+        "8": "8.1.6"
+      },
+      "reason": "GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-r825-w8mm-5pxw, and GHSA-rq7h-c2jc-7f22 require 8.1.6."
+    },
+    {
+      "package": "@vitest/mocker",
+      "minimumVersionsByMajor": {
+        "4": "4.1.12"
+      },
+      "reason": "GHSA-qxg6-89mg-rqv8 and GHSA-xp26-3454-mjgp require 4.1.12."
     }
   ]
 }

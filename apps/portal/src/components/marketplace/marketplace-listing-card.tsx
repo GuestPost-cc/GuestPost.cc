@@ -191,9 +191,7 @@ export function MarketplaceListingCard({
             </dt>
             <dd className="mt-0.5 inline-flex items-center gap-1 font-semibold">
               <TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-              {organicTraffic
-                ? formatCompactNumber(organicTraffic.value)
-                : "—"}
+              {organicTraffic ? formatCompactNumber(organicTraffic.value) : "—"}
             </dd>
           </div>
           <div className="bg-card px-3 py-2.5">
@@ -211,9 +209,7 @@ export function MarketplaceListingCard({
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {listing.linkType && (
-            <span>
-              Link type: {LISTING_LINK_TYPE_LABELS[listing.linkType]}
-            </span>
+            <span>Link type: {LISTING_LINK_TYPE_LABELS[listing.linkType]}</span>
           )}
           <span className="inline-flex items-center gap-1">
             <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
