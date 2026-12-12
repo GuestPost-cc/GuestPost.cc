@@ -25,6 +25,27 @@
     "moduleFileExtensions": [
       "ts",
       "js"
+    ],
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "isolatedModules": true
+        }
+      ],
+      "^.+\\.js$": [
+        "ts-jest",
+        {
+          "isolatedModules": true,
+          "tsconfig": {
+            "allowJs": true,
+            "module": "commonjs"
+          }
+        }
+      ]
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!\\.pnpm/css-what@8\\.1\\.0/node_modules/css-what/|css-what/)"
     ]
   },
   "dependencies": {
