@@ -4,10 +4,15 @@ import { Button } from "@guestpost/ui"
 import { ArrowUpRight, Globe2, Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
-import { BLOG_URL } from "../lib/site-config"
+import { useEffect, useState } from "react"
+import { accountDestination, BLOG_URL, PORTAL_URL } from "../lib/site-config"
 
 const MAIN_NAV = [
+  {
+    href: `${PORTAL_URL}/dashboard/marketplace`,
+    label: "Sites",
+    external: true,
+  },
   { href: "/publishers", label: "For Publishers" },
   { href: "/pricing", label: "Pricing" },
   { href: "/docs", label: "Documentation" },
@@ -23,6 +28,13 @@ function isActivePath(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [sitesHref, setSitesHref] = useState(
+    `${PORTAL_URL}/dashboard/marketplace`,
+  )
+
+  useEffect(() => {
+    setSitesHref(accountDestination("customer", "/dashboard/marketplace"))
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/90 backdrop-blur-xl">
@@ -43,7 +55,7 @@ export function SiteHeader() {
             "external" in item && item.external ? (
               <a
                 key={item.label}
-                href={item.href}
+                href={item.label === "Sites" ? sitesHref : item.href}
                 className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
@@ -104,7 +116,7 @@ export function SiteHeader() {
             "external" in item && item.external ? (
               <a
                 key={item.label}
-                href={item.href}
+                href={item.label === "Sites" ? sitesHref : item.href}
                 className="flex min-h-11 items-center justify-between rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
                 onClick={() => setMobileOpen(false)}
               >

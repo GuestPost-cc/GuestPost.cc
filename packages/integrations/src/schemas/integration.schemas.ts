@@ -115,7 +115,7 @@ export const integrationListResponseSchema = z.object({
 export const discoveredResourceSchema = z.object({
   externalResourceId: z.string(),
   externalResourceName: z.string().nullable(),
-  metadata: z.record(z.unknown()).nullable(),
+  metadata: z.record(z.string(), z.unknown()).nullable(),
 })
 
 export const discoverResourcesResponseSchema = z.object({

@@ -25,13 +25,34 @@
     "moduleFileExtensions": [
       "ts",
       "js"
+    ],
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "isolatedModules": true
+        }
+      ],
+      "^.+\\.js$": [
+        "ts-jest",
+        {
+          "isolatedModules": true,
+          "tsconfig": {
+            "allowJs": true,
+            "module": "commonjs"
+          }
+        }
+      ]
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!\\.pnpm/css-what@8\\.1\\.0/node_modules/css-what/|css-what/)"
     ]
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1137.0",
     "@aws-sdk/s3-request-presigner": "^3.1137.0",
     "cheerio": "^1.2.0",
-    "undici": "^7.29.1",
-    "zod": "^4.4.3"
+    "undici": "^7.30.1",
+    "zod": "^4.6.6"
   }
 }
