@@ -5,9 +5,14 @@ import { ArrowUpRight, Globe2, Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { BLOG_URL } from "../lib/site-config"
+import { BLOG_URL, PORTAL_URL } from "../lib/site-config"
 
 const MAIN_NAV = [
+  {
+    href: `${PORTAL_URL}/dashboard/marketplace`,
+    label: "Sites",
+    external: true,
+  },
   { href: "/publishers", label: "For Publishers" },
   { href: "/pricing", label: "Pricing" },
   { href: "/docs", label: "Documentation" },

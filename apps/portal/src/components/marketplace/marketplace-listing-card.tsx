@@ -58,6 +58,12 @@ export function MarketplaceListingCard({
   const price = matchingService?.price ?? startingPrice(listing)
   const categories =
     listing.categories ?? (listing.category ? [listing.category] : [])
+  const domainAuthority = publicMarketplaceMetric(
+    listing.domainMetrics?.moz.domainAuthority,
+  )
+  const domainRating = publicMarketplaceMetric(
+    listing.domainMetrics?.ahrefs.domainRating,
+  )
   const organicTraffic = publicMarketplaceMetric(
     listing.domainMetrics?.ahrefs.organicTraffic,
   )
@@ -69,7 +75,7 @@ export function MarketplaceListingCard({
           ? `/dashboard/marketplace/${listing.slug}?campaignId=${encodeURIComponent(campaignId)}`
           : `/dashboard/marketplace/${listing.slug}`
       }
-      aria-label={`View ${listing.title}`}
+      aria-label={`Order ${listing.title} now`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">
@@ -154,34 +160,66 @@ export function MarketplaceListingCard({
           {listing.shortDescription || listing.description}
         </p>
 
-        <dl className="mt-5 grid grid-cols-3 divide-x rounded-xl border bg-muted/30 py-3">
-          <div className="px-3">
-            <dt className="text-[11px] text-muted-foreground">Link type</dt>
+        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border">
+          <div className="bg-card px-3 py-2.5">
+            <dt
+              className="text-[11px] text-muted-foreground"
+              title="Moz Domain Authority"
+            >
+              DA
+            </dt>
             <dd className="mt-0.5 font-semibold">
-              {listing.linkType
-                ? LISTING_LINK_TYPE_LABELS[listing.linkType]
+              {domainAuthority
+                ? formatCompactNumber(domainAuthority.value)
                 : "—"}
             </dd>
           </div>
-          <div className="px-3">
+          <div className="bg-card px-3 py-2.5">
+            <dt
+              className="text-[11px] text-muted-foreground"
+              title="Ahrefs Domain Rating"
+            >
+              DR
+            </dt>
+            <dd className="mt-0.5 font-semibold">
+              {domainRating ? formatCompactNumber(domainRating.value) : "—"}
+            </dd>
+          </div>
+          <div className="bg-card px-3 py-2.5">
             <dt className="text-[11px] text-muted-foreground">
-              Ahrefs organic traffic
+              Ahrefs traffic
             </dt>
             <dd className="mt-0.5 inline-flex items-center gap-1 font-semibold">
               <TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-              {organicTraffic?.value != null
+              {organicTraffic
                 ? formatCompactNumber(organicTraffic.value)
                 : "—"}
             </dd>
           </div>
-          <div className="px-3">
-            <dt className="text-[11px] text-muted-foreground">Fastest</dt>
-            <dd className="mt-0.5 inline-flex items-center gap-1 font-semibold">
-              <Clock3 className="h-3.5 w-3.5 text-muted-foreground" />
-              {turnaround ? `${turnaround}d` : "—"}
+          <div className="bg-card px-3 py-2.5">
+            <dt className="text-[11px] text-muted-foreground">
+              Semrush traffic
+            </dt>
+            <dd
+              className="mt-0.5 font-semibold"
+              title="Semrush traffic is not currently available"
+            >
+              N/A
             </dd>
           </div>
         </dl>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          {listing.linkType && (
+            <span>
+              Link type: {LISTING_LINK_TYPE_LABELS[listing.linkType]}
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1">
+            <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
+            Fastest: {turnaround ? `${turnaround}d` : "—"}
+          </span>
+        </div>
 
         {visibleServices.length > 0 && (
           <div
@@ -249,8 +287,8 @@ export function MarketplaceListingCard({
             ) : (
               <p className="mb-1 text-xs text-muted-foreground">New listing</p>
             )}
-            <span className="inline-flex items-center gap-1 text-sm font-semibold">
-              View options
+            <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary/90">
+              Order now
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>

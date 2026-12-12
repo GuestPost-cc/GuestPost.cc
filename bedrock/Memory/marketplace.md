@@ -217,3 +217,8 @@ Platform websites start `VERIFIED` because DNS ownership verification is not req
 - Target keywords accept comma/newline-separated input, enforce shared limits, trim and deduplicate without silent truncation.
 - Website URL disclosure is decided by the API from verified organization deposit evidence; locked responses do not include the raw URL.
 - Customer-supplied guest-post articles are accepted with the validated brief and remain separately versioned from fulfiller submissions.
+
+
+## Marketing entry to buyer marketplace (2026-12-12)
+
+The public marketing header's **Sites** link opens the customer portal marketplace; discovery remains authenticated. Buyer listing cards show current buyer-eligible Moz DA, Ahrefs DR, and Ahrefs organic traffic. Semrush traffic is shown as unavailable until it has an approved public metric source. The **Order now** call to action opens the listing detail page so the customer can select an available service through the existing order flow.
